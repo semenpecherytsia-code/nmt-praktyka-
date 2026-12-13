@@ -799,3 +799,52 @@ label.btn { cursor: pointer; }
   .growth__kpis > div { padding: 10px 12px; }
   .growth__kpis dd { font-size: 21px; }
 }
+.growth__stop-a { stop-color: #fff; stop-opacity: .42; }
+.growth__stop-b { stop-color: #fff; stop-opacity: 0; }
+
+/* Варіант «бежевий»: світлий кремовий фон, карамельно-коричневі акценти */
+.growth--beige { color: #5A3D27;
+  background: radial-gradient(520px 280px at 0% 0%, rgba(255, 255, 255, 0.85), transparent 65%), radial-gradient(480px 300px at 100% 100%, rgba(201, 148, 98, 0.28), transparent 70%), linear-gradient(130deg, #FCF6EE 0%, #F6EADB 45%, #EEDCC4 100%);
+  box-shadow: 0 28px 56px -30px rgba(122, 78, 42, 0.45), 0 2px 6px rgba(122, 78, 42, 0.08); }
+.growth--beige::before { opacity: .8; background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%); }
+.growth--beige::after { box-shadow: inset 0 0 0 1px rgba(176, 122, 74, 0.22); }
+.growth--beige .growth__orb { background: radial-gradient(circle, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%); }
+.growth--beige .growth__orb--b { background: radial-gradient(circle, rgba(196, 140, 88, 0.22), rgba(196, 140, 88, 0) 70%); }
+.growth--beige .growth__eyebrow { color: #7A5332; }
+.growth--beige .growth__live, .growth--beige .growth__live::after { background: #B57A45; }
+.growth--beige .growth__scope { color: #9C7B5E; }
+.growth--beige .growth__value { color: #6E4628; text-shadow: 0 6px 22px rgba(160, 105, 55, 0.22); }
+.growth--beige .growth__max { color: #A07A58; }
+.growth--beige .growth__delta { background: #FFFCF7; color: #7A5332; box-shadow: inset 0 0 0 1px #EAD7BF, 0 12px 26px -14px rgba(122, 78, 42, 0.45); }
+.growth--beige .growth__delta-icon { background: linear-gradient(145deg, #C48C58, #A46A3A); box-shadow: 0 4px 10px -4px rgba(140, 85, 40, 0.6); }
+.growth--beige .growth__delta strong { color: #8A5530; }
+.growth--beige .growth__delta span { color: #8F6B4C; }
+.growth--beige .growth__delta .growth__delta-pct { background: #F3E3CE; color: #8A5530; }
+.growth--beige .growth__compare { color: #7F5E43; }
+.growth--beige .growth__compare strong { color: #6E4628; }
+.growth--beige .growth__grid { stroke: rgba(160, 110, 65, 0.25); }
+.growth--beige .growth__stop-a { stop-color: #C4905E; stop-opacity: .38; }
+.growth--beige .growth__stop-b { stop-color: #E9D3B6; stop-opacity: 0; }
+.growth--beige .growth__line { stroke: #A8703F; filter: drop-shadow(0 6px 10px rgba(150, 95, 45, 0.3)); }
+.growth--beige .growth__cursor { stroke: rgba(150, 95, 45, 0.45); }
+.growth--beige .growth__dot { fill: #FFFCF7; stroke: #B57A45; }
+.growth--beige .growth__dot.is-cur { fill: #A8703F; stroke: #FFFCF7; stroke-width: 3.5; filter: drop-shadow(0 3px 6px rgba(140, 85, 40, 0.45)); }
+.growth--beige .growth__halo { fill: rgba(181, 122, 69, 0.28); }
+.growth--beige .growth__val { fill: #8F6B4C; }
+.growth--beige .growth__val.is-cur { fill: #6E4628; }
+.growth--beige .growth__month { fill: #A0805F; }
+.growth--beige .growth__month.is-cur { fill: #8A5530; }
+.growth--beige .growth__tip { color: #5A3D27; box-shadow: inset 0 0 0 1px #EAD7BF, 0 12px 28px -10px rgba(122, 78, 42, 0.4); }
+.growth--beige .growth__tip strong { color: #9A6236; }
+.growth--beige .growth__kpis > div { background: rgba(255, 253, 249, 0.62); box-shadow: inset 0 0 0 1px rgba(214, 186, 152, 0.6); }
+.growth--beige .growth__kpis > div:hover { background: rgba(255, 253, 249, 0.92); box-shadow: inset 0 0 0 1px #D9BE9C, 0 14px 26px -16px rgba(122, 78, 42, 0.45); }
+.growth--beige .growth__kpis dt { color: #8F6B4C; }
+.growth--beige .growth__kpis dt svg { color: #B57A45; }
+.growth--beige .growth__kpis dd { color: #6E4628; }
+.growth--beige .growth__kpis small { color: #9C7B5E; }
+.growth--beige .growth__kpis small.is-up { background: #F3E3CE; color: #8A5530; }
+.growth--beige .growth__kpis small.is-down { background: #FDECEA; color: #B23A2E; }
+.growth__kpis small.is-up, .growth__kpis small.is-down { display: table; margin-top: 4px; }
+.growth--beige .growth__delta-icon { color: #fff; background: linear-gradient(145deg, #D19A63, #AE7545); }
+.growth--beige .growth__value { background: linear-gradient(180deg, #9A6539 0%, #7A4C2A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 6px 14px rgba(160, 105, 55, 0.22)); }
+.growth .growth__delta .growth__delta-icon { color: #fff; }

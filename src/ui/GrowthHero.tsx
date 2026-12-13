@@ -8,6 +8,8 @@ interface Props {
   rows: ResultRow[];
   /** Назва обраного тесту або «Усі тести». */
   scope: string;
+  /** Оформлення: помаранчеве або бежево-коричневе. */
+  variant?: 'orange' | 'beige';
 }
 
 const MONTHS = ['січень', 'лютий', 'березень', 'квітень', 'травень', 'червень', 'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'];
@@ -106,8 +108,11 @@ export function growthData(rows: ResultRow[]) {
   return { months, cur, prev, repeatGain: avg(gains), repeatStudents: people.size };
 }
 
+/** Яке оформлення показувати в адмінці. */
+export const GROWTH_VARIANT: 'orange' | 'beige' = 'beige';
+
 /** Великий банер над картками «Результатів»: середній бал за цей місяць, приріст до минулого і графік по місяцях. */
-export function GrowthHero({ rows, scope }: Props) {
+export function GrowthHero({ rows, scope, variant = GROWTH_VARIANT }: Props) {
   const d = useMemo(() => growthData(rows), [rows]);
   if (!d) return null;
   const { months, cur, prev, repeatGain, repeatStudents } = d;
@@ -120,7 +125,7 @@ export function GrowthHero({ rows, scope }: Props) {
   const int = (x: number) => String(Math.round(x));
 
   return (
-    <section className="growth" aria-label="Приріст середнього бала НМТ">
+    <section className={`growth growth--${variant}`} aria-label="Приріст середнього бала НМТ">
       <span className="growth__orb growth__orb--a" aria-hidden />
       <span className="growth__orb growth__orb--b" aria-hidden />
       <div className="growth__main">
@@ -201,8 +206,8 @@ function Chart({ months, curKey }: { months: Month[]; curKey: number }) {
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Середній бал по місяцях: ${pts.map((p) => `${MONTHS[p.m.key % 12]} ${num(p.m.nmt!)}`).join(', ')}`}>
         <defs>
           <linearGradient id="growthFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fff" stopOpacity="0.42" />
-            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0%" className="growth__stop-a" />
+            <stop offset="100%" className="growth__stop-b" />
           </linearGradient>
         </defs>
         {grid.map((g) => <line key={g} x1={6} x2={W - 6} y1={y(g)} y2={y(g)} className="growth__grid" />)}
