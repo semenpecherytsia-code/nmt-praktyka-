@@ -4,6 +4,7 @@ import { fetchAllResults, signIn, useAuth, type ResultRow } from '../cloud/cloud
 import { routeHref } from '../router';
 import { formatDateTime, formatDuration, plural } from './format';
 import { StatsPanel } from './StatsPanel';
+import { GrowthHero } from './GrowthHero';
 import type { ContentPackage } from '../content/types';
 
 interface Props { titleOf: (simId: string) => string | null; pkgOf: (simId: string) => ContentPackage | null }
@@ -120,6 +121,8 @@ export function AdminScreen({ titleOf, pkgOf }: Props) {
           ) : <p className="hint">Ще ніхто не пройшов тест.</p>)}
 
           {tab === 'results' && <>
+          <GrowthHero rows={filtered} scope={sim === 'all' ? 'усі тести' : (tests.find((t) => t.id === sim)?.title ?? '')} />
+
           <dl className="admin__stats">
             <div><dt>Учнів</dt><dd>{students.length}</dd></div>
             <div><dt>Спроб</dt><dd>{filtered.length}</dd></div>

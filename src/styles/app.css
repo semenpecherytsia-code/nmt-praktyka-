@@ -713,3 +713,51 @@ label.btn { cursor: pointer; }
 .stats-tasks__text { font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stats-allbtn { grid-column: 1 / -1; gap: 10px; }
 .stats-all { scroll-margin-top: 16px; }
+
+/* Адмінка: банер приросту середнього бала */
+.growth { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 28px; align-items: center;
+  padding: 28px 30px 22px; border-radius: var(--r-lg); color: #fff;
+  background: radial-gradient(520px 260px at 100% 0%, rgba(255, 138, 0, 0.22), transparent 70%), linear-gradient(135deg, #0B1E45 0%, #10306A 58%, #173C82 100%);
+  box-shadow: 0 24px 48px -24px rgba(11, 30, 69, 0.6); }
+.growth::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.growth__eyebrow { font-size: 14px; font-weight: 650; color: rgba(255, 255, 255, 0.78); letter-spacing: 0.01em; }
+.growth__eyebrow::first-letter { text-transform: uppercase; }
+.growth__scope { color: rgba(255, 255, 255, 0.55); font-weight: 500; }
+.growth__score { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 10px; }
+.growth__value { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(64px, 8vw, 92px); font-weight: 700; line-height: 0.95; letter-spacing: -0.02em; }
+.growth__max { font-size: 24px; font-weight: 650; color: rgba(255, 255, 255, 0.72); }
+.growth__delta { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding: 7px 14px; border-radius: 999px; font-size: 15px;
+  background: rgba(61, 220, 132, 0.14); color: #7CF0AE; box-shadow: inset 0 0 0 1px rgba(124, 240, 174, 0.35); }
+.growth__delta strong { font-size: 17px; font-weight: 800; color: #9CF5C3; }
+.growth__delta span { color: rgba(255, 255, 255, 0.82); }
+.growth__delta .growth__delta-pct { padding: 1px 8px; border-radius: 999px; background: rgba(124, 240, 174, 0.2); color: #9CF5C3; font-weight: 700; font-size: 13px; }
+.growth__delta.is-down { background: rgba(255, 107, 92, 0.14); color: #FF9B8F; box-shadow: inset 0 0 0 1px rgba(255, 155, 143, 0.35); }
+.growth__delta.is-down strong, .growth__delta.is-down .growth__delta-pct { color: #FFB3AA; }
+.growth__delta.is-down .growth__delta-pct { background: rgba(255, 155, 143, 0.2); }
+.growth__compare { margin-top: 10px; font-size: 15px; color: rgba(255, 255, 255, 0.75); }
+.growth__compare strong { color: #fff; font-weight: 700; }
+.growth__chart { margin: 0; min-width: 0; }
+.growth__chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.growth__grid { stroke: rgba(255, 255, 255, 0.1); stroke-dasharray: 3 5; }
+.growth__line { fill: none; stroke: #FF9A1F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 4px 8px rgba(255, 138, 0, 0.45)); }
+.growth__dot { fill: #0F2B60; stroke: #FFB45C; stroke-width: 2.5; }
+.growth__dot.is-cur { fill: #FF8A00; stroke: #fff; stroke-width: 3; }
+.growth__halo { fill: rgba(255, 138, 0, 0.22); }
+.growth__val { fill: rgba(255, 255, 255, 0.8); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.growth__val.is-cur { fill: #fff; font-size: 16px; font-weight: 800; }
+.growth__month { fill: rgba(255, 255, 255, 0.55); font-size: 12px; font-weight: 600; text-transform: capitalize; }
+.growth__month.is-cur { fill: #FFB45C; font-weight: 800; }
+.growth__kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 14px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.growth__kpis > div { padding: 0 16px; min-width: 0; }
+.growth__kpis > div:first-child { padding-left: 0; }
+.growth__kpis > div + div { border-left: 1px solid rgba(255, 255, 255, 0.12); }
+.growth__kpis dt { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(255, 255, 255, 0.6); }
+.growth__kpis dd { margin: 4px 0 0; font-size: 22px; font-weight: 750; }
+.growth__kpis small { display: block; font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, 0.6); }
+.growth__kpis small.is-up { color: #7CF0AE; font-weight: 650; }
+.growth__kpis small.is-down { color: #FF9B8F; font-weight: 650; }
+@media (max-width: 820px) {
+  .growth { grid-template-columns: minmax(0, 1fr); padding: 22px 18px 18px; }
+  .growth__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+  .growth__kpis > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
