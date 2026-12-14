@@ -96,8 +96,24 @@ function Fatal({ text }: { text: string }) {
   );
 }
 
+/** Учні не бачать жодної симуляції (усі сховані чи в чернетці). Вхід і адмінка лишаються доступні. */
+function Empty() {
+  const auth = useAuth();
+  return (
+    <div className="app">
+      <Top />
+      <main className="start" id="main"><div className="card start-card"><div className="notice notice--warn"><AlertTriangle size={18} aria-hidden /><p>Поки немає доступних симуляцій.</p></div>
+        {auth.isAdmin && <>
+          <p>Усі симуляції сховані або в чернетці. Відкрийте редактор і зробіть потрібну видимою для учнів.</p>
+          <a className="btn btn--primary" data-link href={routeHref({ name: 'edit', position: 1 })}>Відкрити редактор</a>
+        </>}
+      </div></main>
+    </div>
+  );
+}
+
 function Routed({ data, route, reload }: { data: Data; route: Route; reload: () => Promise<void> }) {
-  if (route.name === 'home') return data.sets.length ? <Home data={data} simulationId={route.simulationId} /> : <Fatal text="Поки немає доступних симуляцій." />;
+  if (route.name === 'home') return data.sets.length ? <Home data={data} simulationId={route.simulationId} /> : <Empty />;
   if (route.name === 'edit') return (
     <div className="app"><Top /><EditScreen sets={data.all} edits={data.edits} catalog={data.catalog} simulationId={route.simulationId} position={route.position} reload={reload} /></div>
   );
